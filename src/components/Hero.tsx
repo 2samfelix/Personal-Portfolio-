@@ -1,4 +1,5 @@
 import { Fragment, type CSSProperties } from "react";
+import { siGithub } from "simple-icons";
 import { siteConfig } from "@/lib/site-config";
 
 const badges = ["SEC-Sourced Financials", "Monte Carlo & Scenario Analysis"];
@@ -21,6 +22,21 @@ function words(text: string, offset = 0) {
     </Fragment>
   ));
 }
+
+// The LinkedIn "in" mark, drawn here (simple-icons no longer ships LinkedIn's logo and lucide has
+// no brand icons): a rounded square with the letters cut out (even-odd fill).
+const LINKEDIN_PATH =
+  "M3 0h18a3 3 0 0 1 3 3v18a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3V3a3 3 0 0 1 3-3z" +
+  "M5.2 9.4v9.4h3V9.4zM6.7 4.6a1.75 1.75 0 1 0 0 3.5 1.75 1.75 0 0 0 0-3.5z" +
+  "M10.4 9.4v9.4h3v-4.7c0-1.3.4-2.4 1.8-2.4 1.3 0 1.5 1.1 1.5 2.4v4.7h3v-5.3c0-2.7-.8-4.4-3.6-4.4-1.4 0-2.3.7-2.8 1.5V9.4z";
+
+/** Icon-only profile links after "Download Resume": circles with the "Email me" pill's border, hover
+ *  and height (the pill's 2.5rem plus its 1px border on each side). Below 640px `tap` widens the hit
+ *  area to 44 x 44 px without moving anything. */
+const PROFILES = [
+  { label: "LinkedIn profile (opens in a new tab)", title: "LinkedIn profile", href: siteConfig.linkedin, path: LINKEDIN_PATH },
+  { label: "GitHub profile (opens in a new tab)", title: "GitHub profile", href: siteConfig.github, path: siGithub.path },
+];
 
 export default function Hero() {
   return (
@@ -81,6 +97,24 @@ export default function Hero() {
             >
               Download Resume
             </a>
+            {/* One group, so the two icons wrap together onto their own line if they don't fit. */}
+            <span className="flex items-center gap-3">
+              {PROFILES.map((profile) => (
+                <a
+                  key={profile.href}
+                  href={profile.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={profile.label}
+                  title={profile.title}
+                  className="tap flex h-[calc(2.5rem+2px)] w-[calc(2.5rem+2px)] items-center justify-center rounded-full border border-forest/30 text-charcoal transition-colors hover:border-forest hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brass focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
+                >
+                  <svg viewBox="0 0 24 24" className="h-[1.125rem] w-[1.125rem]" aria-hidden="true" fill="currentColor" fillRule="evenodd">
+                    <path d={profile.path} />
+                  </svg>
+                </a>
+              ))}
+            </span>
           </div>
         </div>
 
