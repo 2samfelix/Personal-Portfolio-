@@ -1,6 +1,9 @@
 // Experience, Leadership & Activities, and one dark band for Education, Credentials and
 // Coursework. Static markup (no JavaScript); thin rules and spacing instead of boxes.
-// Text on the forest band is cream or light brass, which pass WCAG AA on forest.
+// Professional Experience sits on the lighter cream band and Leadership & Activities on a
+// deeper sand band (--color-brass-pale), parted by a soft brass rule. Text on both bands is
+// charcoal, charcoal-soft or brass-ink, which pass WCAG AA on both. Text on the forest band
+// is cream or light brass, which pass WCAG AA on forest.
 
 type EmploymentPeriod = {
   label: string;
@@ -12,12 +15,48 @@ const MARKETSTAFF_PERIODS: EmploymentPeriod[] = [
   { label: "Accounting & Payroll Associate", dates: "June 2026 – Present" },
 ];
 
-const MARKETSTAFF_BULLETS: string[] = [
-  "Process payroll for 18 clients across monthly, semimonthly, and biweekly cycles, and perform monthly bank and insurance-benefit reconciliations.",
-  "Monitor company cash flow for monthly spend and forecasting.",
-  "Manage accounts payable and accounts receivable, and issue invoices for services rendered.",
-  "Produce ad hoc reporting across payroll, insurance benefits, and company demographics; validate HRIS data and maintain the organizational chart and compensation-range catalog for roughly 150 employees.",
-  "Support annual compensation administration (merit increases, bonus calculations) and the annual performance-review cycle, employee onboarding/offboarding, benefits open enrollment, and employee payroll/benefits inquiries.",
+const MARKETSTAFF_INTRO =
+  "Started as a summer intern in 2025 and returned full-time in June 2026 while finishing my B.S. I work at an HR services firm, so my role covers accounting, payroll, client service and operations.";
+
+type BulletGroup = {
+  heading: string;
+  bullets: string[];
+};
+
+const MARKETSTAFF_GROUPS: BulletGroup[] = [
+  {
+    heading: "Payroll & client service",
+    bullets: [
+      "Run payroll for the firm's clients across monthly, semimonthly and biweekly cycles, meeting recurring deadlines.",
+      "Support clients ranging from payroll-only accounts with little contact to hands-on accounts with frequent back-and-forth, answering client and employee payroll and benefits questions.",
+    ],
+  },
+  {
+    heading: "Accounting & finance operations",
+    bullets: [
+      "Manage accounts payable and receivable, and handle the company's bookkeeping, including frequent invoicing in QuickBooks.",
+      "Complete monthly bank and insurance-benefit reconciliations.",
+      "Monitor company cash flow for monthly spend and forecasting.",
+    ],
+  },
+  {
+    heading: "HR data, compensation & people operations",
+    bullets: [
+      "Validate HRIS data and maintain the organizational chart and compensation-range catalog for roughly 150 employees.",
+      "Produce ad hoc reports across payroll, insurance benefits and company demographics.",
+      "Support annual compensation administration (merit increases, bonus calculations), the annual performance-review cycle, employee onboarding and offboarding, and benefits open enrollment.",
+    ],
+  },
+  {
+    heading: "Growth, planning & projects",
+    bullets: [
+      "Join meetings with prospective clients to explain pricing and identify which services each prospect wants.",
+      "Support capacity planning for new clients starting this winter, estimating how many additional hires the incoming work requires.",
+      "Developed the company's new website.",
+      "Coordinating the company's switch from DocuSign to signNow, including setting up the meeting with a signNow representative.",
+      "Presented new-hire orientations for a client company and supported recruiting for a client company.",
+    ],
+  },
 ];
 
 
@@ -80,6 +119,7 @@ const LEADERSHIP: LeadershipEntry[] = [
   },
   {
     org: "Delta Tau Delta fraternity",
+    dates: "2023 – 2026",
     location: "Syracuse University",
     logo: {
       src: "/logos/delta-tau-delta.png",
@@ -196,23 +236,30 @@ export default function Experience() {
                 </li>
               ))}
             </ol>
-            <p className="mt-5 max-w-[60ch] text-sm italic leading-6 text-charcoal-soft">
-              Started as a summer intern in 2025 and returned full-time in 2026 while finishing my B.S.
-            </p>
+            <p className="mt-5 max-w-[60ch] text-sm italic leading-6 text-charcoal-soft">{MARKETSTAFF_INTRO}</p>
 
-            <ul className="mt-8 flex max-w-[65ch] flex-col gap-4 border-t border-forest/15 pt-8">
-              {MARKETSTAFF_BULLETS.map((bullet) => (
-                <li key={bullet} className="text-base leading-7 text-charcoal-soft before:mr-2 before:text-brass-ink before:content-['—']">
-                  {bullet}
-                </li>
+            {/* The work, grouped under four small subheadings; one column on phones, two from lg. */}
+            <div className="mt-8 grid max-w-5xl grid-cols-1 gap-x-12 gap-y-8 border-t border-forest/15 pt-8 lg:grid-cols-2">
+              {MARKETSTAFF_GROUPS.map((group) => (
+                <div key={group.heading}>
+                  <h4 className="text-xs font-semibold uppercase tracking-widest text-brass-ink">{group.heading}</h4>
+                  <ul className="mt-3 flex flex-col gap-3">
+                    {group.bullets.map((bullet) => (
+                      <li key={bullet} className="text-base leading-7 text-charcoal-soft before:mr-2 before:text-brass-ink before:content-['—']">
+                        {bullet}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               ))}
-            </ul>
+            </div>
           </div>
-
         </div>
+      </div>
 
-        {/* Leadership & Activities: secondary entries in a ruled grid */}
-        <div className="mt-24 sm:mt-28">
+      {/* Leadership & Activities: its own deeper sand band, below a soft brass rule. */}
+      <div className="mt-24 border-t border-brass/25 bg-brass-pale py-16 sm:mt-28 sm:py-20">
+        <div className="mx-auto w-full max-w-6xl px-6">
           <SubsectionHeading>Leadership &amp; Activities</SubsectionHeading>
           <ul className="mt-10 grid grid-cols-1 gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
             {LEADERSHIP.map((entry) => (
@@ -248,7 +295,7 @@ export default function Experience() {
       </div>
 
       {/* Education, Credentials and Coursework: one forest band */}
-      <div className="mt-24 bg-forest py-20 text-cream sm:mt-28 sm:py-24">
+      <div className="bg-forest py-20 text-cream sm:py-24">
         <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-14 px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.35fr)] lg:gap-12">
           <div>
             <SubsectionHeading dark>Education</SubsectionHeading>
