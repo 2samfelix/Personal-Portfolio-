@@ -42,8 +42,8 @@ export default function Hero() {
             decision and find the number that matters.
           </p>
           <p className="text-sm font-semibold text-charcoal">
-            Open to finance, analytics and client-facing operations roles &middot;{" "}
-            <span className="whitespace-nowrap">Chicago area</span>
+            Analytics, AI workflows and business development &middot;{" "}
+            <span className="whitespace-nowrap">Chicago</span>
           </p>
 
           <div className="flex flex-wrap gap-1.5 pt-1 sm:gap-2">

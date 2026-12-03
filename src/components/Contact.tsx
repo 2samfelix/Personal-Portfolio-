@@ -14,10 +14,10 @@ export default function Contact() {
           <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 sm:items-center">
             <div>
               <p className="text-sm font-semibold uppercase tracking-widest text-brass-light">
-                Let&apos;s Connect
+                Contact
               </p>
               <h2 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
-                Open to junior FP&amp;A, analyst, and logistics account management roles.
+                Let&apos;s talk.
               </h2>
               <p className="mt-4 max-w-md text-sm leading-6 text-cream/70">
                 I&apos;m looking for opportunities in financial analysis,
