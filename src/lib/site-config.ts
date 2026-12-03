@@ -7,5 +7,6 @@ export const siteConfig = {
   role: "Business Analyst & Aspiring Financial Analyst",
   email: "2samfelix@gmail.com",
   linkedin: "https://www.linkedin.com/in/sam-felix-644b492b2/",
+  github: "https://github.com/2samfelix",
   resumeUrl: "/resume.pdf",
 };
