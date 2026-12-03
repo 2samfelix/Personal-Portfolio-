@@ -5,9 +5,9 @@ import { CompanyDisclaimer, CompanyLogo } from "@/components/project/CompanyLogo
 
 // "Project builds in progress": its own full-width band on the home page, between the Projects
 // grid (WorkGrid.tsx) and the skyline band. These are not shipped projects, so they stay out of
-// the grid and its carousel. The band is a light sage tint of the brand green (--color-forest
-// mixed 8% into white), so it reads apart from the white Projects grid above and the cream
-// Interactive Tools section below the skyline.
+// the grid and its carousel. The band is a pale warm blush from the rust accent: --color-rust-pale
+// mixed 60% into --color-cream (about #f3e6de), so it reads apart from the white Projects grid
+// above, the dark skyline below and the gray-green Expertise band further down.
 //
 // The cards are deliberately lighter than the project cards: solid white with a thin dashed
 // border and no preview image. A card for a company build shows that company's logo bottom-right,
@@ -153,7 +153,7 @@ export default function BuildsInProgress() {
     <section
       id="builds-in-progress"
       aria-labelledby="builds-in-progress-heading"
-      className="border-t border-forest/10 bg-[color-mix(in_srgb,var(--color-forest)_8%,white)]"
+      className="border-t border-forest/10 bg-[color-mix(in_srgb,var(--color-rust-pale)_60%,var(--color-cream))]"
     >
       <div className="mx-auto w-full max-w-6xl px-6 py-12 sm:py-14">
         <h3 id="builds-in-progress-heading" className="text-xl font-bold tracking-tight text-charcoal sm:text-2xl">
