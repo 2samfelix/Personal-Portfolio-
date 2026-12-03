@@ -26,6 +26,12 @@
   --color-mist: #e6ebea;
   --color-rust: #a1462f;
   --color-rust-pale: #f1ded8;
+  /* Market ticker strip (MarketTicker.tsx): a dark ink, darker than forest, with direction colours
+     that pass WCAG AA on it (up 9.8:1, down 8.5:1, flat/muted 8.2:1, cream 16.6:1). */
+  --color-ink: #0b1410;
+  --color-tick-up: #5cd18c;
+  --color-tick-down: #ff8f80;
+  --color-tick-flat: #a3aea7;
 }
 
 /* Tap targets on phones (below the sm breakpoint): at least 44 x 44 CSS px. An invisible
@@ -222,4 +228,42 @@ body {
     transparent 0.1094rem
   );
   background-size: 1.375rem 1.375rem;
+}
+
+/* Market ticker (MarketTicker.tsx): the track holds two or more identical copies of the list and
+   moves left by exactly one copy (--ticker-shift, 50% with two copies), so the loop has no seam.
+   Transform only. Hover or focus on the quotes, focus on the status label, touch-hold and the pause
+   button (data-paused) pause it. Under reduced motion it stands still, shows one copy, and the
+   visitor scrolls it. */
+@keyframes ticker-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(calc(-1 * var(--ticker-shift, 50%)), 0, 0);
+  }
+}
+.ticker-track[data-run="1"] {
+  animation-name: ticker-scroll;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+.ticker-track[data-paused="1"],
+.ticker-viewport:hover .ticker-track,
+.ticker-viewport:focus .ticker-track,
+.market-ticker:has(.ticker-status:focus-within) .ticker-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track {
+    animation: none !important;
+  }
+  .ticker-viewport {
+    overflow-x: auto;
+  }
+  .ticker-dup,
+  .ticker-pause {
+    display: none;
+  }
 }

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { siteConfig } from "@/lib/site-config";
+import MarketTicker from "@/components/MarketTicker";
 
 const links = [
   { href: "#work", label: "Work" },
@@ -32,6 +33,7 @@ export default function Header() {
   }, [menuOpen]);
 
   return (
+    <>
     <header className="sticky top-0 z-50 border-b border-forest/10 bg-cream/95 backdrop-blur">
       <div className="relative mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-4">
         <a href={to("#home")} className="tap text-lg font-bold tracking-tight text-charcoal">
@@ -106,5 +108,8 @@ export default function Header() {
         )}
       </div>
     </header>
+    {/* Below the sticky header, in normal flow: it scrolls away while the header stays. */}
+    <MarketTicker />
+    </>
   );
 }
