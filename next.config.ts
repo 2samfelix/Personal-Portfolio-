@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // The market ticker renders only when the server has its API key. Only this on/off flag is
+  // inlined into the client bundle, never the key (src/components/MarketTicker.tsx).
+  env: { MARKET_TICKER_ENABLED: process.env.FINNHUB_API_KEY ? "1" : "" },
   // The scored-results test fixture (npm run build:monday-results-fixture) builds into its
   // own folder, so the production build in .next never holds fixture numbers.
   distDir: process.env.MONDAY_RESULTS_FIXTURE === "1" ? ".next-fixture" : ".next",

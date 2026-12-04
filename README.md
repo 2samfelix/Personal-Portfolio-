@@ -40,6 +40,16 @@ npm start
 
 `npm run build` first runs `npm run precompute:front-office` (the `prebuild` script), which precomputes data for the Front Office simulator.
 
+## Market ticker (environment variable)
+
+The strip of market quotes under the header (`src/components/MarketTicker.tsx`) reads from `/api/market-ticker` (`src/app/api/market-ticker/route.ts`), which calls [Finnhub](https://finnhub.io)'s `/quote` endpoint server-side for the fixed symbol list in `src/lib/ticker/config.ts`. It needs one server-only environment variable:
+
+| Variable | Where | What |
+| --- | --- | --- |
+| `FINNHUB_API_KEY` | `.env.local` for local runs; in Vercel, Production and Preview | Your Finnhub API key. Never prefix it with `NEXT_PUBLIC_`. |
+
+Without the variable the ticker renders nothing and the route makes no upstream call; the build never calls the API either way. The build only records whether the key is present (`MARKET_TICKER_ENABLED` in `next.config.ts`), so after adding or removing the key in Vercel, redeploy. Finnhub's free plan is licensed for personal use only and its terms forbid sharing the data "without written approval from Finnhub", so add the key only once Finnhub has approved showing its data on this site. See `.env.example`.
+
 ## Tests and checks
 
 | Command | What it checks |
@@ -54,9 +64,10 @@ npm start
 | `npm run check:engine-trace` | The FP&A Intelligence Engine page's trace data (`public/engine/trace.json`) still matches the accepted run and the engine files it was built from. By default it fetches the engine at the pinned commit from GitHub, so it needs network access (or `--engine <path>` to a local clone at that commit). |
 | `npm run check:validation-lab` | The engine page's validation lab data (`public/engine/validation-lab.json`) is the file pinned in `src/lib/validationLab.ts` (the build checks that too), and the engine files it was exported from still match at the pinned commit. Like `check:engine-trace`, it fetches the engine from GitHub unless given `--engine <path>`. Regenerate the data with `scripts/export-validation-lab.py` (offline; no API key or model call). |
 | `npm run test:engine-lab` | Run after `npm run build`. Reads the prerendered engine page and checks the stat tiles, every mark and count on the detection map, and every results-table row against the validation lab JSON. |
+| `npm test` | Unit tests for the market ticker (`tests/`): number formatting, the NYSE calendar, the status label, the cache's single-flight and stale fallback, and that no data renders nothing. The provider is mocked; the tests never call the real API. Compiled with the repository's own `typescript` (`tests/ts-loader.mjs`), no test framework. |
 | `npm run verify:caterpillar-exhibits` | The Caterpillar page's mobile exhibit titles and subtitles match the ones baked into each exhibit's SVG. |
 
-There is no unit-test runner in this repository; the checks above are the tests.
+Apart from `npm test` (Node's built-in test runner), the checks above are the tests.
 
 ## Publishing the Q3 2026 results (November 9, 2026)
 
