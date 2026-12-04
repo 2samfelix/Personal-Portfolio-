@@ -145,7 +145,7 @@ type Credential = {
 
 const CREDENTIALS: Credential[] = [
   { name: "Bloomberg Market Concepts", status: "Completed" },
-  { name: "SIE", status: "In Progress" },
+  { name: "Securities Industry Essentials (SIE)", status: "In Progress" },
   { name: "Advanced Excel Certification", status: "In Progress" },
 ];
 

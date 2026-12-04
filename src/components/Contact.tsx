@@ -3,6 +3,7 @@ import { siteConfig } from "@/lib/site-config";
 const links = [
   { label: siteConfig.email, href: `mailto:${siteConfig.email}` },
   { label: "LinkedIn Profile", href: siteConfig.linkedin },
+  { label: "GitHub Profile", href: siteConfig.github },
   { label: "Download Resume", href: siteConfig.resumeUrl },
 ];
 
@@ -20,9 +21,11 @@ export default function Contact() {
                 Let&apos;s talk.
               </h2>
               <p className="mt-4 max-w-md text-sm leading-6 text-cream/70">
-                I&apos;m looking for opportunities in financial analysis,
-                FP&amp;A, or data analytics where I can put payroll,
-                accounting, and modeling experience to work.
+                I&apos;m looking for opportunities in finance, analytics and
+                business development where I can put my payroll, accounting,
+                client-facing and modeling experience to work. If you&apos;re
+                hiring, or just want to talk through one of my projects,
+                I&apos;d like to hear from you.
               </p>
             </div>
             <div className="flex flex-col gap-3">
