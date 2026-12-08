@@ -3,7 +3,6 @@ import { siteConfig } from "@/lib/site-config";
 const links = [
   { label: siteConfig.email, href: `mailto:${siteConfig.email}` },
   { label: "LinkedIn Profile", href: siteConfig.linkedin },
-  { label: "Download Resume", href: siteConfig.resumeUrl },
 ];
 
 export default function Contact() {
