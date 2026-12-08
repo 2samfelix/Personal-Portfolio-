@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { siteConfig } from "@/lib/site-config";
 
 const links = [
   { href: "#work", label: "Work" },
@@ -49,15 +48,7 @@ export default function Header() {
             </a>
           ))}
         </nav>
-        <div className="flex items-center gap-2">
-          <a
-            href={siteConfig.resumeUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="tap rounded-full bg-forest px-4 py-2 text-sm font-semibold text-cream transition-colors hover:bg-forest-dark"
-          >
-            Resume
-          </a>
+        <div className="flex items-center gap-2 sm:hidden">
           {/* Mobile menu toggle — sm and below only, since the nav above
               already covers sm and up. A large (44px) tap target with a
               simple hamburger/close icon swap, no icon library needed. */}

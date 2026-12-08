@@ -30,7 +30,7 @@ const LINKEDIN_PATH =
   "M5.2 9.4v9.4h3V9.4zM6.7 4.6a1.75 1.75 0 1 0 0 3.5 1.75 1.75 0 0 0 0-3.5z" +
   "M10.4 9.4v9.4h3v-4.7c0-1.3.4-2.4 1.8-2.4 1.3 0 1.5 1.1 1.5 2.4v4.7h3v-5.3c0-2.7-.8-4.4-3.6-4.4-1.4 0-2.3.7-2.8 1.5V9.4z";
 
-/** Icon-only profile links after "Download Resume": circles with the "Email me" pill's border, hover
+/** Icon-only profile links after "Email me": circles with the "Email me" pill's border, hover
  *  and height (the pill's 2.5rem plus its 1px border on each side). Below 640px `tap` widens the hit
  *  area to 44 x 44 px without moving anything. */
 const PROFILES = [
@@ -88,14 +88,6 @@ export default function Hero() {
               className="tap rounded-full border border-forest/30 px-5 py-2.5 text-sm font-semibold text-charcoal transition-colors hover:border-forest hover:bg-white"
             >
               Email me
-            </a>
-            <a
-              href={siteConfig.resumeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="tap rounded-full px-1 py-2.5 text-sm font-semibold text-charcoal-soft underline decoration-forest/30 underline-offset-4 transition-colors hover:text-charcoal hover:decoration-forest"
-            >
-              Download Resume
             </a>
             {/* One group, so the two icons wrap together onto their own line if they don't fit. */}
             <span className="flex items-center gap-3">
